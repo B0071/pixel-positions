@@ -1,0 +1,1 @@
+<div {{ $attributes->merge(['class' => 'bg-white/10 p-4 rounded-xl border border-transparent group hover:border-blue-600 transition-colors duration-300']) }} > {{ $slot; }} </div>
