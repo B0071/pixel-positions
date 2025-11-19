@@ -3,7 +3,11 @@
 <x-panel class="flex flex-col text-center">
     <div class="self-start text-sm text-gray-400">{{ $job->employer->name }}</div>
     <div class="py-8">
-        <h3 class="font-bold text-lg group-hover:text-blue-600">{{ $job->title }}</h3>
+        <h3 class="font-bold text-lg group-hover:text-blue-600">
+            <a href="{{ $job->url }}" target="_blank">
+                {{ $job->title }}
+            </a>
+        </h3>
         <p class="text-sm mt-4">{{ $job->salary }}</p>
     </div>
     <div class="flex justify-between items-center mt-auto">
@@ -13,8 +17,7 @@
             @endforeach
         </div>
         <div>
-            {{-- <img src="https://picsum.photos/42" class="rounded-xl"> --}}
-            <x-employer-logo :width='42' />
+            <x-employer-logo :width='42' :employer="$job->employer" />
         </div>
     </div>
 </x-panel>

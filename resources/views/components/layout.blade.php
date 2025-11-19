@@ -7,7 +7,7 @@
     <title>Pixel Positions</title>
     @vite(['resources/css/app.css','resources/js/app.js'])
 </head>
-<body class="bg-black text-white">
+<body class="bg-black text-white pb-20">
     <div class="px-5">
         <nav class="flex justify-between items-center py-4 border-b border-white/10">
             <div>
@@ -21,11 +21,28 @@
                 <a href="#">Salaries</a>
                 <a href="#">Companies</a>
             </div>
-            <div>
-                <a href="#">
-                    <x-section-heading>Post a Job</x-section-heading>
-                </a>
-            </div>
+
+            @auth
+                <div class="space-x-6 font-bold flex">
+                    <a href="/jobs/create" class="hover:text-blue-500">
+                        Post a job
+                    </a>
+
+                    <form action="/logout" method="POST" class="hover:text-red-500">
+                        @csrf
+                        @method('DELETE')
+                        <button>Log out</button>
+                    </form>
+
+                </div>
+            @endauth
+
+            @guest
+                <div class="space-x-6 font-bold">
+                    <a href="/register">Sign up</a>
+                    <a href="/login">Log in</a>
+                </div>
+            @endguest
         </nav>
         <main class="mt-10 max-w-[986px] mx-auto">
             {{ $slot; }}
