@@ -1,3 +1,5 @@
+@props(['job'])
+
 <x-panel class="flex gap-x-6">
 
     <div>
@@ -5,15 +7,15 @@
     </div>
 
     <div class="flex-1 flex flex-col">
-        <a class="self-start text-sm text-gray-600" href="#">Laracasts</a>
+        <a class="self-start text-sm text-gray-600" href="#">{{ $job->employer->name }}</a>
 
-        <h3 class="font-bold text-xl mt-3 group-hover:text-blue-600">Video Editor</h3>
-        <p class="mt-auto text-sm text-gray-400">Full-time - from $20,000</p>
+        <h3 class="font-bold text-xl mt-3 group-hover:text-blue-600">{{ $job->title }}</h3>
+        <p class="mt-auto text-sm text-gray-400">{{ $job->salary; }}</p>
     </div>
 
     <div class="space-x-1">
-        <x-tag size='small'>Tag 1</x-tag>
-        <x-tag size='small'>Tag 2</x-tag>
-        <x-tag size='small'>Tag 3</x-tag>
+        @foreach($job->tags as $tag)
+            <x-tag :tag="$tag" size='small' />
+        @endforeach
     </div>
 </x-panel>

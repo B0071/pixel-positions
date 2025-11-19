@@ -1,3 +1,8 @@
+@php
+    // dd($jobs[0]->tags[0]->name);
+    // dd($tags);
+@endphp
+
 <x-layout>
     <div class="space-y-5">
         <section class="text-center pt-6">
@@ -13,9 +18,9 @@
                 Featured Jobs
             </x-section-heading>
             <div class="grid lg:grid-cols-3 gap-8 mt-6">
-                <x-job-card />
-                <x-job-card />
-                <x-job-card />
+                @foreach($featuredJobs as $job)
+                    <x-job-card :job="$job" />
+                @endforeach
             </div>
         </section>
 
@@ -25,16 +30,9 @@
             </x-section-heading>
 
             <div class="mt-6 space-x-1">
-                <x-tag>Frontend</x-tag>
-                <x-tag>Backend</x-tag>
-                <x-tag>Mobile</x-tag>
-                <x-tag>QA</x-tag>
-                <x-tag>Tag</x-tag>
-                <x-tag>Tag</x-tag>
-                <x-tag>Tag</x-tag>
-                <x-tag>Tag</x-tag>
-                <x-tag>Tag</x-tag>
-                <x-tag>Tag</x-tag>
+                @foreach($tags as $tag)
+                    <x-tag :tag="$tag" />
+                @endforeach
             </div>
         </section>
 
@@ -43,9 +41,9 @@
                 Recent Jobs
             </x-section-heading>
             <div class="mt-6 space-y-6">
-                <x-job-card-wide />
-                <x-job-card-wide />
-                <x-job-card-wide />
+                @foreach($jobs as $job)
+                    <x-job-card-wide :job="$job" />
+                @endforeach
             </div>
         </section>
     </div>
